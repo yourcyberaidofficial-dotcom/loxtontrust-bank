@@ -3,120 +3,139 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Loxton Trust Bank — Sign In</title>
+  <title>Loxton Trust — Sign In</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: 'Inter', sans-serif;
-      background: linear-gradient(135deg, #f7f4ef 0%, #e8e4dc 100%);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0f172a;
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
     }
-    .login-card {
-      background: white;
-      border-radius: 24px;
-      padding: 48px;
+    .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: 900px;
       width: 100%;
-      max-width: 440px;
-      box-shadow: 0 10px 40px rgba(0,0,0,0.08);
-    }
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 32px;
-    }
-    .logo-circle {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: #1e40af;
+      background: #fff;
+      border-radius: 20px;
       overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0,0,0,0.3);
     }
+    .brand-side {
+      background: linear-gradient(160deg, #1e40af 0%, #1e3a8a 100%);
+      color: #fff;
+      padding: 48px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .brand-side h2 { font-size: 28px; font-weight: 700; margin-bottom: 12px; }
+    .brand-side p { opacity: 0.85; font-size: 15px; line-height: 1.5; }
+    .features { margin-top: 32px; }
+    .feature { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; font-size: 14px; }
+    .feature-icon { width: 28px; height: 28px; background: rgba(255,255,255,0.15); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+
+    .login-side { padding: 48px 40px; }
+    .logo { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
+    .logo-circle { width: 44px; height: 44px; border-radius: 50%; background: #1e40af; overflow: hidden; }
     .logo-circle img { width: 100%; height: 100%; object-fit: cover; }
-    .brand { font-weight: 700; font-size: 18px; }
-    .sub { font-size: 11px; color: #6b7280; }
-    h1 { font-size: 28px; margin-bottom: 8px; }
-    .subtitle { color: #6b7280; margin-bottom: 32px; }
-    label { display: block; font-size: 14px; font-weight: 500; margin-bottom: 6px; }
+    .brand { font-weight: 700; font-size: 16px; }
+    .sub { font-size: 11px; color: #64748b; }
+    h1 { font-size: 26px; margin-bottom: 6px; }
+    .subtitle { color: #64748b; margin-bottom: 28px; font-size: 14px; }
+    label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; color: #334155; }
     input {
       width: 100%;
-      padding: 14px 16px;
-      border: 1px solid #e5e7eb;
-      border-radius: 12px;
-      font-size: 16px;
+      padding: 12px 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 15px;
       margin-bottom: 16px;
       font-family: inherit;
     }
-    input:focus { outline: none; border-color: #2563eb; }
+    input:focus { outline: none; border-color: #1e40af; box-shadow: 0 0 0 3px rgba(30,64,175,0.1); }
     .btn {
       width: 100%;
-      padding: 14px;
-      background: #2563eb;
+      padding: 13px;
+      background: #1e40af;
       color: white;
       border: none;
-      border-radius: 12px;
-      font-size: 16px;
+      border-radius: 10px;
+      font-size: 15px;
       font-weight: 600;
       cursor: pointer;
-      margin-top: 8px;
+      margin-top: 4px;
     }
-    .btn:hover { background: #1d4ed8; }
+    .btn:hover { background: #1e3a8a; }
     .demo-note {
-      margin-top: 24px;
-      padding: 16px;
-      background: #f0f9ff;
-      border-radius: 12px;
+      margin-top: 20px;
+      padding: 14px;
+      background: #f8fafc;
+      border-radius: 10px;
       font-size: 13px;
-      color: #1e40af;
+      color: #475569;
+      border: 1px solid #e2e8f0;
     }
     .footer-note {
       text-align: center;
-      margin-top: 32px;
-      font-size: 13px;
-      color: #9ca3af;
+      margin-top: 24px;
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    @media (max-width: 700px) {
+      .container { grid-template-columns: 1fr; }
+      .brand-side { display: none; }
     }
   </style>
 </head>
 <body>
-  <div class="login-card">
-    <div class="logo">
-      <div class="logo-circle">
-        <img src="https://via.placeholder.com/40/1e40af/ffffff?text=LT" alt="Logo">
-      </div>
-      <div>
-        <div class="brand">LOXTON TRUST</div>
-        <div class="sub">PRIVATE & COMMERCIAL BANKING</div>
+  <div class="container">
+    <div class="brand-side">
+      <h2>Banking you can trust</h2>
+      <p>Secure, transparent, and designed for the way you manage money today.</p>
+      <div class="features">
+        <div class="feature"><div class="feature-icon">✓</div> Real-time balances</div>
+        <div class="feature"><div class="feature-icon">✓</div> Instant transfers</div>
+        <div class="feature"><div class="feature-icon">✓</div> Bank-grade security</div>
       </div>
     </div>
-    <h1>Welcome back</h1>
-    <p class="subtitle">Sign in to your Loxton Trust Bank account</p>
-    <form id="loginForm">
-      <label>Username or Client ID</label>
-      <input type="text" id="username" value="andypayne" required>
-      <label>Password</label>
-      <input type="password" id="password" value="demo123" required>
-      <button type="submit" class="btn">Sign in</button>
-    </form>
-    <div class="demo-note">
-      <strong>Demo credentials</strong><br>
-      Username: <code>andypayne</code><br>
-      Password: <code>demo123</code>
-    </div>
-    <div class="footer-note">
-      JFSC regulated · Deposits protected up to £50,000<br>
-      This is a demonstration interface only.
+    <div class="login-side">
+      <div class="logo">
+        <div class="logo-circle">
+          <img src="static/logo.jpg" alt="Loxton Trust" onerror="this.parentElement.style.background='#1e40af'">
+        </div>
+        <div>
+          <div class="brand">LOXTON TRUST</div>
+          <div class="sub">PRIVATE BANKING</div>
+        </div>
+      </div>
+      <h1>Welcome back</h1>
+      <p class="subtitle">Sign in to your account</p>
+      <form id="loginForm">
+        <label>Username or Client ID</label>
+        <input type="text" id="username" value="andypayne" required>
+        <label>Password</label>
+        <input type="password" id="password" value="demo123" required>
+        <button type="submit" class="btn">Sign in</button>
+      </form>
+      <div class="demo-note">
+        <strong>Demo access</strong><br>
+        Username: andypayne &nbsp;·&nbsp; Password: demo123
+      </div>
+      <div class="footer-note">
+        Demonstration interface · Not a real bank
+      </div>
     </div>
   </div>
   <script>
     document.getElementById('loginForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const user = document.getElementById('username').value;
-      localStorage.setItem('loxton_user', user);
+      localStorage.setItem('loxton_user', document.getElementById('username').value);
       window.location.href = 'dashboard.html';
     });
   </script>

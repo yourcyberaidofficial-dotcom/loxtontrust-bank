@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loxton Trust — Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --primary: #1e40af;
+      --primary-soft: #eff6ff;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --border: #e2e8f0;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      left: 0; top: 0; bottom: 0;
+      width: 240px;
+      background: #0f172a;
+      color: #fff;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+    .sidebar-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 8px 28px;
+      border-bottom: 1px solid #1e293b;
+      margin-bottom: 20px;
+    }
+    .sidebar-logo img {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .sidebar-logo .name { font-weight: 700; font-size: 15px; }
+    .sidebar-logo .tag { font-size: 11px; color: #94a3b8; }
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 4px;
+      transition: all 0.15s;
+    }
+    .nav-item:hover { background: #1e293b; color: #fff; }
+    .nav-item.active { background: #1e40af; color: #fff; }
+    .nav-item svg { width: 20px; height: 20px; opacity: 0.8; }
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid #1e293b;
+    }
+    .user-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+    }
+    .user-mini .avatar {
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: #334155;
+    }
+    .user-mini .info { font-size: 13px; }
+    .user-mini .info .role { font-size: 11px; color: #94a3b8; }
+
+    /* Main */
+    .main {
+      margin-left: 240px;
+      padding: 28px 32px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    .greeting h1 { font-size: 26px; font-weight: 700; }
+    .greeting p { color: var(--text-secondary); font-size: 14px; margin-top: 4px; }
+    .topbar-actions { display: flex; align-items: center; gap: 12px; }
+    .icon-btn {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+    }
+    .badge {
+      position: absolute;
+      top: -4px; right: -4px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 600;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Balance Hero */
+    .balance-hero {
+      background: linear-gradient(135deg, #1e40af 0%, #1e3a8a 100%);
+      color: #fff;
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 24px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+    }
+    .balance-label { font-size: 13px; opacity: 0.8; font-weight: 500; letter-spacing: 0.3px; }
+    .balance-amount {
+      font-size: 42px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      margin: 6px 0 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .balance-meta { font-size: 13px; opacity: 0.75; }
+    .balance-actions { display: flex; gap: 10px; }
+    .btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-white { background: #fff; color: #1e40af; }
+    .btn-ghost { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+
+    /* Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 24px; }
+    .stat-card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .stat-label { font-size: 13px; color: var(--text-secondary); font-weight: 500; }
+    .stat-value { font-size: 24px; font-weight: 700; margin: 6px 0 4px; font-variant-numeric: tabular-nums; }
+    .stat-change { font-size: 12px; font-weight: 600; }
+    .stat-change.up { color: var(--success); }
+    .stat-change.down { color: var(--danger); }
+
+    /* Two column */
+    .layout {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+    .card-title { font-size: 16px; font-weight: 600; }
+    .card-link { font-size: 13px; color: var(--primary); text-decoration: none; font-weight: 500; }
+
+    /* Transactions */
+    .tx {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .tx:last-child { border-bottom: none; }
+    .tx-icon {
+      width: 40px; height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+    .tx-icon.in { background: var(--success-soft); color: var(--success); }
+    .tx-icon.out { background: var(--danger-soft); color: var(--danger); }
+    .tx-icon.pending { background: var(--warning-soft); color: var(--warning); }
+    .tx-details { flex: 1; }
+    .tx-name { font-weight: 500; font-size: 14px; }
+    .tx-meta { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
+    .tx-amount { font-weight: 600; font-size: 14px; font-variant-numeric: tabular-nums; }
+    .tx-amount.in { color: var(--success); }
+    .tx-amount.out { color: var(--text); }
+
+    /* Accounts */
+    .account-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .account-item:last-child { border-bottom: none; }
+    .account-name { font-weight: 500; font-size: 14px; }
+    .account-type { font-size: 12px; color: var(--text-muted); }
+    .account-bal { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+    /* Quick actions */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .qa {
+      background: var(--primary-soft);
+      border-radius: 10px;
+      padding: 16px;
+      text-decoration: none;
+      color: var(--text);
+      text-align: center;
+      transition: background 0.15s;
+    }
+    .qa:hover { background: #dbeafe; }
+    .qa-icon { font-size: 20px; margin-bottom: 6px; }
+    .qa-label { font-size: 13px; font-weight: 500; }
+
+    @media (max-width: 1024px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; }
+      .layout, .grid-3 { grid-template-columns: 1fr; }
+      .balance-hero { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <img src="static/logo.jpg" alt="Loxton Trust" onerror="this.style.display='none'">
+      <div>
+        <div class="name">Loxton Trust</div>
+        <div class="tag">Private Banking</div>
+      </div>
+    </div>
+    <nav>
+      <a href="dashboard.html" class="nav-item active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Overview
+      </a>
+      <a href="accounts.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+        Accounts
+      </a>
+      <a href="send.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Transfer
+      </a>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Payments
+      </a>
+      <a href="#" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Statements
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-mini">
+        <div class="avatar"></div>
+        <div class="info">
+          <div>Andy Payne</div>
+          <div class="role">Premium Member</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <div class="greeting">
+        <h1>Good afternoon</h1>
+        <p>Here's your financial overview</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" aria-label="Notifications">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          <span class="badge">2</span>
+        </button>
+        <a href="profile.html" class="icon-btn" aria-label="Profile">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="balance-hero">
+      <div>
+        <div class="balance-label">Available Balance</div>
+        <div class="balance-amount">$24,001.77</div>
+        <div class="balance-meta">Current · Primary Checking ·••• 4821</div>
+      </div>
+      <div class="balance-actions">
+        <a href="send.html" class="btn btn-white">Send Money</a>
+        <a href="#" class="btn btn-ghost">Request</a>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="stat-card">
+        <div class="stat-label">Income this month</div>
+        <div class="stat-value">$8,450.00</div>
+        <div class="stat-change up">↑ 12% vs last month</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Spending this month</div>
+        <div class="stat-value">$3,218.45</div>
+        <div class="stat-change down">↓ 4% vs last month</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pending</div>
+        <div class="stat-value">$1,250.00</div>
+        <div class="stat-change" style="color: var(--warning);">2 transfers awaiting approval</div>
+      </div>
+    </div>
+
+    <div class="layout">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Recent Activity</div>
+          <a href="#" class="card-link">View all</a>
+        </div>
+        <div class="tx">
+          <div class="tx-icon in">↓</div>
+          <div class="tx-details">
+            <div class="tx-name">Salary Deposit</div>
+            <div class="tx-meta">Today · Income</div>
+          </div>
+          <div class="tx-amount in">+$4,200.00</div>
+        </div>
+        <div class="tx">
+          <div class="tx-icon out">↑</div>
+          <div class="tx-details">
+            <div class="tx-name">Amazon Marketplace</div>
+            <div class="tx-meta">Yesterday · Shopping</div>
+          </div>
+          <div class="tx-amount out">−$134.99</div>
+        </div>
+        <div class="tx">
+          <div class="tx-icon pending">⏱</div>
+          <div class="tx-details">
+            <div class="tx-name">Transfer to J. Okonkwo</div>
+            <div class="tx-meta">Pending approval · Transfer</div>
+          </div>
+          <div class="tx-amount">$850.00</div>
+        </div>
+        <div class="tx">
+          <div class="tx-icon out">↑</div>
+          <div class="tx-details">
+            <div class="tx-name">Electricity Bill</div>
+            <div class="tx-meta">Nov 28 · Utilities</div>
+          </div>
+          <div class="tx-amount out">−$76.40</div>
+        </div>
+        <div class="tx">
+          <div class="tx-icon in">↓</div>
+          <div class="tx-details">
+            <div class="tx-name">Refund — Online Store</div>
+            <div class="tx-meta">Nov 27 · Refund</div>
+          </div>
+          <div class="tx-amount in">+$45.00</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card" style="margin-bottom: 16px;">
+          <div class="card-header">
+            <div class="card-title">Your Accounts</div>
+            <a href="accounts.html" class="card-link">Manage</a>
+          </div>
+          <div class="account-item">
+            <div>
+              <div class="account-name">Primary Checking</div>
+              <div class="account-type">•••• 4821</div>
+            </div>
+            <div class="account-bal">$24,001.77</div>
+          </div>
+          <div class="account-item">
+            <div>
+              <div class="account-name">Savings</div>
+              <div class="account-type">•••• 9034</div>
+            </div>
+            <div class="account-bal">$12,450.00</div>
+          </div>
+          <div class="account-item">
+            <div>
+              <div class="account-name">USD Wallet</div>
+              <div class="account-type">Multi-currency</div>
+            </div>
+            <div class="account-bal">$1,820.50</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Quick Actions</div>
+          </div>
+          <div class="quick-grid">
+            <a href="send.html" class="qa">
+              <div class="qa-icon">↗</div>
+              <div class="qa-label">Send Money</div>
+            </a>
+            <a href="#" class="qa">
+              <div class="qa-icon">📄</div>
+              <div class="qa-label">Pay Bills</div>
+            </a>
+            <a href="#" class="qa">
+              <div class="qa-icon">+</div>
+              <div class="qa-label">Add Funds</div>
+            </a>
+            <a href="#" class="qa">
+              <div class="qa-icon">📋</div>
+              <div class="qa-label">Statements</div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
